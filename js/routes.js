@@ -4,6 +4,12 @@
 //   path: the address   title: shown in the top bar   roles: who may open it (contract 7)   nav: shown in the top bar
 // Admins never see personal habit pages (contract 7), so personal pages are roles: ['user'] only.
 
+// --- service-b: Streaks and Checklists (Teeba) ---
+import { ChecklistPage } from './pages/service-b/ChecklistPage.js';
+import { StreaksPage } from './pages/service-b/StreaksPage.js';
+import { ChallengesPage } from './pages/service-b/ChallengesPage.js';
+import { MissedNotesPage } from './pages/service-b/MissedNotesPage.js';
+
 // --- service-c: Time Management (Adam) ---
 import { DashboardPage } from './pages/service-c/DashboardPage.js';
 import { CalendarPage } from './pages/service-c/CalendarPage.js';
@@ -19,8 +25,11 @@ export const routes = [
   // --- service-a: Habits (Ahmed). Add e.g.
   //     { path: '/habits', title: 'My habits', page: HabitsPage, roles: ['user'], nav: true },
 
-  // --- service-b: Streaks and Checklists (Teeba). Add e.g.
-  //     { path: '/checklist', title: 'Today', page: ChecklistPage, roles: ['user'], nav: true },
+  // --- service-b: Streaks and Checklists (Teeba) ---
+  { path: '/checklist', title: 'Today', page: ChecklistPage, roles: ['user'], nav: true },
+  { path: '/streaks', title: 'Streaks', page: StreaksPage, roles: ['user'], nav: true },
+  { path: '/challenges', title: 'Challenges', page: ChallengesPage, roles: ['user'], nav: true },
+  { path: '/missed-days', title: 'Missed days', page: MissedNotesPage, roles: ['user'], nav: true },
 
   // --- service-c: Time Management (Adam) ---
   { path: '/dashboard', title: 'Dashboard', page: DashboardPage, roles: ['user'], nav: true },

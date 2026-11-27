@@ -1,0 +1,74 @@
+/* =====================================================================================
+   service-b (Teeba): Streaks and Checklists pages.
+   Today checklist, streaks, challenges and missed-day notes. Built on base.css + app.css
+   (same colour variables and class names).
+   ===================================================================================== */
+
+/* Day chooser above the checklist (today and the 7 days before) */
+.day-strip { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.day-strip::-webkit-scrollbar { display: none; }
+.day-strip button { flex: none; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 11px; font-size: .86rem; font-weight: 650; color: var(--muted); white-space: nowrap; }
+.day-strip button:hover { background: #edf1e9; }
+.day-strip button[aria-pressed='true'] { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* Checklist cards */
+.check-card { transition: border-color .16s, box-shadow .16s, background .2s; }
+.check-card.is-done { background: #f6faf4; border-color: #d0e1cb; }
+.check-card.is-done h3 { color: #4b604a; }
+.check-card .progress { margin: -6px 0 4px; }
+.streak-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 20px; padding: 5px 9px; font-size: .79rem; font-weight: 750; color: #776029; background: #f3ecda; white-space: nowrap; }
+.check-button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 14px 6px 7px; border-radius: 30px;
+  border: 1px solid #c4d3c1; background: #fff; color: var(--green); font-weight: 700; font-size: .9rem; transition: background .15s, border-color .15s; }
+.check-button span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid #9bb08f; font-size: .85rem; line-height: 1; }
+.check-button:hover:not(:disabled) { background: #eff4eb; }
+.check-button.checked { background: var(--green); border-color: var(--green); color: #fff; }
+.check-button.checked span { background: #fff; border-color: #fff; color: var(--green); }
+.check-button.checked:hover:not(:disabled) { background: var(--green-dark); }
+.check-button:disabled { opacity: .65; cursor: progress; }
+
+/* "Your streak ended" prompt */
+.pending-prompt { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1px solid #ecd8df; background: #fcf6f8; }
+.pending-copy { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.pending-copy strong { font-weight: 750; overflow-wrap: anywhere; }
+.pending-copy span { color: var(--muted); font-size: .9rem; }
+
+/* Streak cards */
+.streak-number { display: flex; align-items: baseline; gap: 4px; margin-top: 8px; }
+.streak-number strong { font: 3rem/1 var(--title); letter-spacing: -.06em; color: var(--green); }
+.streak-number span { color: var(--muted); font-weight: 650; }
+.streak-card .card-description { min-height: 1.4em; margin-bottom: 0; }
+.streak-card.at-risk { border-color: #efdcae; }
+.streak-card .card-footer { flex-wrap: wrap; }
+
+/* Challenges: progress bar with the pass mark */
+.status-passed { background: #e9f1e6; color: #3d653e; }
+.status-failed { background: #f8eceb; color: #8c342e; }
+.pass-bar { position: relative; height: 12px; background: #eef2ec; border-radius: 99px; margin: 2px 0 4px; }
+.pass-fill { height: 100%; border-radius: 99px; background: #b38a35; transition: width .3s; }
+.pass-fill.good { background: #3d653e; }
+.pass-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px; opacity: .55; }
+.challenge-card .card-description { min-height: 0; }
+
+/* Missed-day notes */
+.pending-panel { margin-bottom: 8px; border-color: #ecd8df; background: #fffafb; }
+.note-item { grid-template-columns: 1fr auto; }
+.note-text { margin-top: 6px; color: #384b38; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .93rem; }
+.note-actions { display: flex; gap: 2px; }
+.reason-options { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; min-inline-size: 0; }
+.reason-options legend { margin-bottom: 6px; padding: 0; }
+.reason-option { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; font-size: .93rem; }
+.reason-option:hover { background: #f7f9f5; }
+.reason-option.selected { border-color: #b5ceb7; background: #edf5ec; color: var(--green); font-weight: 700; }
+.reason-option input { width: 16px; min-height: 0; height: 16px; margin: 0; accent-color: var(--green); }
+.note-dialog textarea { resize: vertical; }
+
+/* smaller screens (same breakpoints as base.css) */
+@media (max-width: 720px) {
+  .pending-prompt { flex-wrap: wrap; }
+  .pending-prompt .button-row { width: 100%; }
+  .section-heading .day-strip { width: 100%; }
+  .streak-number strong { font-size: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pass-fill, .check-button, .check-card { transition: none; }
+}

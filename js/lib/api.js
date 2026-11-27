@@ -73,7 +73,21 @@ export const api = {
   // ===== service-a: Habits (Ahmed). Used by service-c pages for habit names and filters; Ahmed adds the rest here =====
   habits: (query = {}) => request('GET', '/habits', { query: { status: 'all', limit: 100, ...query } }),
 
-  // ===== service-b: Streaks and Checklists (Teeba). Teeba adds her calls here =====
+  // ===== service-b: Streaks and Checklists (Teeba, streaks-service) =====
+  checklist: (date) => request('GET', '/checklists', { query: { date } }),
+  checkIn: (habitId, date) => request('POST', '/checkins', { body: date ? { habitId, date } : { habitId } }),
+  undoCheckIn: (id) => request('DELETE', `/checkins/${encodeURIComponent(id)}`),
+  checkins: (query) => request('GET', '/checkins', { query }),
+  streaks: (sort = '-currentStreak') => request('GET', '/streaks', { query: { sort } }),
+  streak: (habitId) => request('GET', `/streaks/${encodeURIComponent(habitId)}`),
+  challenges: (state) => request('GET', '/challenges', { query: { state } }),
+  challenge: (habitId) => request('GET', `/challenges/${encodeURIComponent(habitId)}`),
+  missedReasons: () => request('GET', '/missed-notes/reasons'),
+  missedPending: () => request('GET', '/missed-notes/pending'),
+  missedNotes: (query) => request('GET', '/missed-notes', { query }),
+  createMissedNote: (body) => request('POST', '/missed-notes', { body }),
+  updateMissedNote: (id, changes) => request('PATCH', `/missed-notes/${encodeURIComponent(id)}`, { body: changes }),
+  deleteMissedNote: (id) => request('DELETE', `/missed-notes/${encodeURIComponent(id)}`),
 
   // ===== service-c: Time Management (Adam) =====
   dashboard: (range = '30d') => request('GET', '/dashboard', { query: { range } }),

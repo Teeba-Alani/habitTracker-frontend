@@ -69,3 +69,22 @@ test('no network -> a clear message, not a crash', async () => {
   await assert.rejects(api.dashboard(), (err) => err.code === 'NETWORK' && /reach the server/.test(err.message));
   globalThis.fetch = saved;
 });
+
+test('streaks calls: checklist date, check-in body, undo and notes', async () => {
+  session.start('t', { id: 'u1', role: 'user' });
+  await api.checklist('2026-11-27');
+  await api.checkIn('h1', '2026-11-27');
+  await api.checkIn('h1');
+  await api.undoCheckIn('c1');
+  await api.challenges(undefined);
+  await api.missedNotes({ habitId: '', page: 2, limit: 10 });
+  await api.updateMissedNote('n1', { note: null });
+  assert.equal(calls[0].url, '/api/checklists?date=2026-11-27');
+  assert.deepEqual(JSON.parse(calls[1].options.body), { habitId: 'h1', date: '2026-11-27' });
+  assert.deepEqual(JSON.parse(calls[2].options.body), { habitId: 'h1' });
+  assert.equal(calls[3].options.method, 'DELETE');
+  assert.equal(calls[3].url, '/api/checkins/c1');
+  assert.equal(calls[4].url, '/api/challenges');
+  assert.equal(calls[5].url, '/api/missed-notes?page=2&limit=10');
+  assert.equal(calls[6].options.method, 'PATCH');
+});
