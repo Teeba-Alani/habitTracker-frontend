@@ -8,6 +8,9 @@
 .header-inner .main-nav::-webkit-scrollbar { display: none; }
 /* With every service's pages (8 links) the top bar no longer fits beside the logo on laptop screens,
    so between phone and wide desktop the links get their own row, as on phones. */
+@media (min-width: 1241px) and (max-width: 1440px) {
+  .main-nav { gap: 20px; }
+}
 @media (min-width: 721px) and (max-width: 1240px) {
   .header-inner { grid-template-columns: 1fr auto; gap: 0 16px; padding-top: 10px; }
   .main-nav { grid-row: 2; grid-column: 1 / -1; min-height: 46px; gap: 26px; }
