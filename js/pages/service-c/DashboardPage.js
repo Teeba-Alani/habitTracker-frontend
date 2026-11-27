@@ -1,4 +1,4 @@
-// Dashboard (service-c, contract 5.4 function 1): today, completion rate, best days, best streak,
+// service-c (Adam): Dashboard (contract 5.4 function 1): today, completion rate, best days, best streak,
 // active challenges and the next milestone.
 import { h, useState } from '../../lib/react.js';
 import { api } from '../../lib/api.js';

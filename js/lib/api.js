@@ -56,27 +56,28 @@ export async function request(method, path, { query, body, auth = true } = {}) {
 }
 
 export const api = {
-  // --- accounts (shared service) ---
+  // ===== shared part: accounts, profile, admin, audit log (shared-service), Google Calendar (code in service-c) =====
   signup: (body) => request('POST', '/auth/signup', { body, auth: false }),
   login: (email, password) => request('POST', '/auth/login', { body: { email, password }, auth: false }),
   logout: () => request('POST', '/auth/logout'),
   me: () => request('GET', '/users/me'),
   updateMe: (changes) => request('PATCH', '/users/me', { body: changes }),
-  // admin (shared service): accounts and the audit log
   adminUsers: (query) => request('GET', '/admin/users', { query }),
   setUserActive: (id, isActive) => request('PATCH', `/admin/users/${encodeURIComponent(id)}/status`, { body: { isActive } }),
   auditLogs: (query) => request('GET', '/admin/audit-logs', { query }),
-
-  // --- habits (service-a): used here for names and filters ---
-  habits: (query = {}) => request('GET', '/habits', { query: { status: 'all', limit: 100, ...query } }),
-
-  // --- time management (service-c) ---
-  dashboard: (range = '30d') => request('GET', '/dashboard', { query: { range } }),
-  calendar: ({ month, category, habitId }) => request('GET', '/calendar', { query: { month, category, habitId } }),
-  milestones: (habitId) => request('GET', '/milestones', { query: { habitId } }),
   googleStatus: () => request('GET', '/integrations/google'),
   googleConnect: () => request('POST', '/integrations/google/connect'),
   googleSync: () => request('POST', '/integrations/google/sync'),
   googleDisconnect: () => request('DELETE', '/integrations/google'),
+
+  // ===== service-a: Habits (Ahmed). Used by service-c pages for habit names and filters; Ahmed adds the rest here =====
+  habits: (query = {}) => request('GET', '/habits', { query: { status: 'all', limit: 100, ...query } }),
+
+  // ===== service-b: Streaks and Checklists (Teeba). Teeba adds her calls here =====
+
+  // ===== service-c: Time Management (Adam) =====
+  dashboard: (range = '30d') => request('GET', '/dashboard', { query: { range } }),
+  calendar: ({ month, category, habitId }) => request('GET', '/calendar', { query: { month, category, habitId } }),
+  milestones: (habitId) => request('GET', '/milestones', { query: { habitId } }),
   adminAnalytics: (range = '30d') => request('GET', '/admin/analytics', { query: { range } }),
 };

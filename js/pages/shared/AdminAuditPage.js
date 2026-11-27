@@ -1,4 +1,4 @@
-// Audit log (shared service, contract 5.1): security events such as failed logins, lockouts and refused
+// Shared part (built by Adam): Audit log (shared-service, contract 5.1): security events such as failed logins, lockouts and refused
 // requests. It never contains passwords, tokens or secrets.
 import { h, useState } from '../../lib/react.js';
 import { api } from '../../lib/api.js';

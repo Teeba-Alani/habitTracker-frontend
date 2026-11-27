@@ -1,4 +1,4 @@
-// Platform statistics for admins (service-c, contract 5.4): totals only, nothing that identifies a user.
+// service-c (Adam): Platform statistics for admins (contract 5.4): totals only, nothing that identifies a user.
 import { h, useState } from '../../lib/react.js';
 import { api } from '../../lib/api.js';
 import { capitalize, shortDate } from '../../lib/format.js';

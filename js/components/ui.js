@@ -1,4 +1,4 @@
-// Small reusable pieces, in the team's class names (css/base.css + css/style.css). User text is always
+// Small reusable pieces, in the team's class names (css/base.css + css/app.css). User text is always
 // passed as React children, so React shows it as plain text (never as HTML): a note like "<script>" stays
 // harmless (report ST-10).
 import { h, useState, useEffect, useCallback } from '../lib/react.js';

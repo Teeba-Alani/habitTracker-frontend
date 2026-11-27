@@ -1,4 +1,4 @@
-// Sign in and sign up (shared service: Amazon Cognito behind the gateway, contract 5.1).
+// Shared part (built by Adam): Sign in and sign up (shared-service: Amazon Cognito behind the gateway, contract 5.1).
 // Checks here are only for convenience; the server checks everything again.
 import { h, useState } from '../../lib/react.js';
 import { api } from '../../lib/api.js';

@@ -2,7 +2,7 @@
 
 Put the habit pages here (for example `HabitsPage.js`, `DueHabitsPage.js`, `TemplatesPage.js`), then:
 
-1. add their API calls to `js/lib/api.js` (habits section);
+1. add their API calls to `js/lib/api.js` (the "service-a" section);
 2. add one line per page to `js/routes.js`, e.g.
    `{ path: '/habits', title: 'My habits', page: HabitsPage, roles: ['user'], nav: true }`.
 

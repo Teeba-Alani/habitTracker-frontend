@@ -1,4 +1,5 @@
-// Settings: the profile (shared service, PATCH /api/users/me) and Google Calendar (service-c, shared feature).
+// Shared part (built by Adam): Settings = the profile (shared-service, PATCH /api/users/me) and Google Calendar
+// (a shared feature; its backend code lives in service-c).
 // Google sends the browser back to /settings?google=connected (or =error) after sign-in (contract 5.4).
 import { h, useState, useEffect } from '../../lib/react.js';
 import { api } from '../../lib/api.js';

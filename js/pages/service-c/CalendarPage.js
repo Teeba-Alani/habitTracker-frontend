@@ -1,4 +1,4 @@
-// Monthly calendar (service-c, contract 5.4 function 2): done / partial / missed days, missed-day notes and
+// service-c (Adam): Monthly calendar (contract 5.4 function 2): done / partial / missed days, missed-day notes and
 // challenge deadlines, with category and habit filters. Months from 24 back to 12 ahead.
 import { h, useState } from '../../lib/react.js';
 import { api } from '../../lib/api.js';

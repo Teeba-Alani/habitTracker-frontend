@@ -1,4 +1,4 @@
-// Admin account management (shared service, contract 5.1): search, filter, deactivate and reactivate accounts.
+// Shared part (built by Adam): Admin account management (shared-service, contract 5.1): search, filter, deactivate and reactivate accounts.
 // No habit data is ever shown here (admins do not see users' private data, contract 7).
 import { h, useState } from '../../lib/react.js';
 import { api } from '../../lib/api.js';

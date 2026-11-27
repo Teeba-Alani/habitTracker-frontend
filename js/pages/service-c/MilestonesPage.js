@@ -1,4 +1,4 @@
-// Milestones (service-c, contract 5.4 function 3): earned badges (7, 14, 21, 30, 50, 100 days and
+// service-c (Adam): Milestones (contract 5.4 function 3): earned badges (7, 14, 21, 30, 50, 100 days and
 // passed challenges) and the next ones to reach.
 import { h, useState } from '../../lib/react.js';
 import { api } from '../../lib/api.js';
