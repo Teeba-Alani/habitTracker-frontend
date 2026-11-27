@@ -1,19 +1,71 @@
-# Ritual · Service A frontend
+# Ritual · Habit Tracker frontend (Group 03)
 
-The Habit Management frontend uses HTML, CSS, browser JavaScript, and the React and ReactDOM 18.3.1 browser builds in `vendor/`. It runs directly in the browser and can be served by any static web server.
+The website of **Habit Tracker with Streaks**, in the team's **ritual.** design. Built with **HTML, CSS,
+JavaScript and React only**: React 18.3.1 is kept in `vendor/` (official production files) and components are
+plain JavaScript (`h(...)` = `React.createElement`), so there is **no build step, no JSX and no npm packages**.
+The browser only ever talks to the gateway at `/api` on the same site (contract 3.1).
 
-## Preview
+## Pages
 
-For an optional localhost preview, run this command from the repository root with Node.js 22 or newer.
+| Page | Address | Who | Backend |
+|---|---|---|---|
+| Sign in / create account | `/login` | everyone | shared service (Cognito) |
+| Dashboard | `/dashboard` | user | service-c |
+| Calendar | `/calendar` | user | service-c |
+| Milestones | `/milestones` | user | service-c |
+| Settings: profile + Google Calendar | `/settings` | user | shared service + service-c |
+| Statistics | `/admin/analytics` | admin | service-c |
+| Users (deactivate / reactivate) | `/admin/users` | admin | shared service |
+| Audit log | `/admin/audit-logs` | admin | shared service |
+| Habit pages (for now Ahmed's standalone app) | `/js/pages/service-a/standalone/index.html` | user | service-a (Ahmed, `js/pages/service-a/`) |
+| Checklist, streaks, challenges, notes | `/checklist` ... | user | service-b (Teeba, `js/pages/service-b/`) |
+
+Admins only see admin pages; users only see personal pages (contract 7). The server checks this again.
+
+## Run it (Git Bash)
+
+With the backends running (the gateway / shared-service on port 3000):
 
 ```bash
-node serve.cjs
+npm start      # http://localhost:8080 : serves the pages and forwards /api to http://localhost:3000
+npm test       # Node's built-in test runner (no packages)
 ```
 
-Open `http://localhost:8080`. The app starts in demo mode with sample data. Demo changes are saved in the current browser. You can also open `index.html` directly for demo mode.
+Other addresses: `GATEWAY_URL=http://localhost:3000 PORT=8080 npm start`.
+**Docker:** `docker build -t frontend .` gives an nginx image (non-root, port 8080) that serves the same files and
+forwards `/api` to `API_UPSTREAM` (default `http://gateway:3000`); set it in the team's Docker Compose.
 
-## Connect to the team gateway
+## Folder layout
 
-Choose **Sign in**, enter the gateway origin (the lab default is `http://localhost:3000`), and use an account registered with the gateway. For a separate frontend origin, the gateway needs to allow `http://localhost:8080`, the `Authorization` and `Content-Type` headers, and the methods used by the Service A routes. The browser sends its bearer token to the gateway and holds it in memory for the current session.
+```
+index.html               loads the styles, React (vendor/) and js/main.js
+css/base.css             the ritual. design by Ahmed (his styles.css, unchanged): colours, header, hero, cards
+css/app.css              app frame on top of base.css: panels, messages, progress, toolbar, loading
+css/service-c.css        service-c pages: dashboard charts, calendar, milestones
+css/shared.css           shared pages: sign-in, settings, admin tables
+assets/                  ritual-planner.png (hero photo, from Ahmed's frontend)
+vendor/                  React 18.3.1 + ReactDOM (official files, MIT licence)
+js/main.js               starts the app: sign-in, routing, roles
+js/routes.js             THE LIST OF PAGES: add yours here
+js/lib/                  api.js (ONE file for every API call), session.js, router.js, format.js, react.js
+js/components/           Layout (header), brand (logo, Hero, StatTile), ui (Panel, Empty, Progress...), Pager
+js/pages/service-a/      Ahmed (service-a, Habits): see the README there; standalone/ = his first app
+js/pages/service-b/      Teeba (service-b, Streaks): see the README there
+js/pages/service-c/      Adam (service-c, Time): dashboard, calendar, milestones, admin statistics
+js/pages/shared/         shared part (built by Adam): sign-in, settings + Google Calendar, admin users, audit log
+nginx/                   nginx settings for the Docker image (security headers, /api proxy)
+dev-server.js            local server for development (plain Node.js)
+tests/                   tests for the API file and the date helpers
+```
 
-The app supports habit and challenge creation and editing, pause/resume, archive/restore, deletion, search and filters, due habits by local date, and template adoption. An admin account can browse, create, and remove templates.
+To add a page: create it in your folder, add its API calls to your section of `js/lib/api.js`, add one line to
+`js/routes.js`, and put page-only styles in `css/service-a.css` / `css/service-b.css` (link it in `index.html`).
+
+## Security
+
+- Only `/api` on the same site is called; the gateway checks the Cognito token on every request.
+- User text is rendered by React as text, never as HTML (no `dangerouslySetInnerHTML`).
+- Content-Security-Policy: scripts, styles, images and connections only from this site; `X-Frame-Options: DENY`,
+  `nosniff`, `no-referrer` (`nginx/default.conf.template`, same headers in `dev-server.js`).
+- The token lives in `sessionStorage` (gone when the tab closes); a 401 from the API signs the user out.
+- Google sign-in only redirects to `https://accounts.google.com`.

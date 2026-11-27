@@ -1,3 +1,10 @@
+/* =====================================================================================
+   ritual. design system
+   Part 1 (unchanged): Ahmed's styles from habittracker-frontend-servicea (styles.css, commit 30aa1f5),
+   so every page of the team shares one look. Part 2 below adds the shared pages (dashboard,
+   calendar, milestones, settings, admin) using the SAME colour variables and class names.
+   ===================================================================================== */
+
 :root {
   color-scheme: light;
   --paper: #f7f8f3;
@@ -80,7 +87,7 @@ h1, h2 { font-family: var(--title); font-weight: 400; }
   border: 1px solid #e6ebd9; border-radius: 20px; overflow: hidden; background: #e5ead4;
 }
 .hero::before, .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; }
-.hero::before { background: url('assets/ritual-planner.png') right 56% / 70% auto no-repeat; }
+.hero::before { background: url('../assets/ritual-planner.png') right 56% / 70% auto no-repeat; }
 .hero::after { background: linear-gradient(92deg, #e5ead4 0%, #e5ead4 33%, #e5ead4ec 41%, #e5ead487 53%, transparent 66%); }
 .hero-content { padding: 36px 48px; width: min(590px, 100%); }
 .hero-date { display: inline-flex; align-items: center; gap: 9px; color: #405435; font-size: .86rem; font-weight: 700; }

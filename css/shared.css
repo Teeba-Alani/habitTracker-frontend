@@ -1,0 +1,31 @@
+/* =====================================================================================
+   Shared part (built by Adam): accounts, settings, Google Calendar, admin.
+   Sign-in, profile and Google Calendar settings, admin users and audit log tables.
+   ===================================================================================== */
+
+.settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.stack-form { display: grid; gap: 13px; }
+input:disabled, select:disabled { background: #f4f6f1; color: var(--muted); cursor: not-allowed; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 16px; font-size: .92rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 700; }
+.button-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table th { text-align: left; color: var(--muted); font-weight: 650; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table td { padding: 10px; border-bottom: 1px solid #e9eee7; vertical-align: middle; overflow-wrap: anywhere; }
+.table tbody tr:hover { background: #f7f9f5; }
+.cell-actions { text-align: right; white-space: nowrap; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: .82rem; }
+.nowrap { white-space: nowrap; }
+.status-off { background: #f8eceb; color: #8c342e; }
+.pagination .count { margin-right: auto; }
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--paper); }
+.auth-card { width: min(430px, 100%); display: grid; gap: 14px; padding: 28px 26px; }
+.auth-card h1 { font-size: 2.4rem; letter-spacing: -.07em; line-height: 1.05; }
+.auth-switch { text-align: center; color: var(--muted); font-size: .9rem; }
+
+/* smaller screens (same breakpoints as base.css) */
+@media (max-width: 720px) {
+  .settings-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "habittracker-frontend",
+  "version": "0.1.0",
+  "description": "ritual. Habit Tracker frontend: HTML, CSS, JavaScript and React (no build step)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node dev-server.js",
+    "test": "node --test tests/"
+  }
+}
