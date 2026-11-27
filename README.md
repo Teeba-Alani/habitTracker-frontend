@@ -9,16 +9,12 @@ The browser only ever talks to the gateway at `/api` on the same site (contract 
 
 | Page | Address | Who | Backend |
 |---|---|---|---|
-| Sign in / create account | `/login` | everyone | shared service (Cognito) |
-| Dashboard | `/dashboard` | user | service-c |
-| Calendar | `/calendar` | user | service-c |
-| Milestones | `/milestones` | user | service-c |
-| Settings: profile + Google Calendar | `/settings` | user | shared service + service-c |
-| Statistics | `/admin/analytics` | admin | service-c |
-| Users (deactivate / reactivate) | `/admin/users` | admin | shared service |
-| Audit log | `/admin/audit-logs` | admin | shared service |
 | Habit pages (for now Ahmed's standalone app) | `/js/pages/service-a/standalone/index.html` | user | service-a (Ahmed, `js/pages/service-a/`) |
 | Checklist, streaks, challenges, notes | `/checklist` ... | user | service-b (Teeba, `js/pages/service-b/`) |
+| Dashboard, calendar, milestones | `/dashboard`, `/calendar`, `/milestones` | user | service-c (Adam, `js/pages/service-c/`) |
+| Platform statistics | `/admin/analytics` | admin | service-c (Adam, `js/pages/service-c/`) |
+| Sign in / create account, settings + Google Calendar | `/login`, `/settings` | everyone / user | shared part (Adam, `js/pages/shared/`) |
+| Users (deactivate / reactivate), audit log | `/admin/users`, `/admin/audit-logs` | admin | shared part (Adam, `js/pages/shared/`) |
 
 Admins only see admin pages; users only see personal pages (contract 7). The server checks this again.
 
