@@ -96,8 +96,8 @@ export function ChecklistPage() {
   });
 
   let body;
-  if (!items && loaded.loading) body = h(Loading, { count: 3 });
-  else if (loaded.error && !items) body = h(ErrorMessage, { error: loaded.error, onRetry: loaded.reload });
+  if (loaded.error && !items) body = h(ErrorMessage, { error: loaded.error, onRetry: loaded.reload });
+  else if (!items) body = h(Loading, { count: 3 });
   else if (!items.length) {
     body = h(Empty, { icon: '◷', title: day === today ? 'Nothing due today' : 'Nothing was due that day' },
       'Habits scheduled for this day show up here. Weekly habits that already met their target are hidden.');
