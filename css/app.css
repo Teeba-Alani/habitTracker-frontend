@@ -6,6 +6,13 @@
 
 .header-inner .main-nav { overflow-x: auto; scrollbar-width: none; }
 .header-inner .main-nav::-webkit-scrollbar { display: none; }
+/* With every service's pages (8 links) the top bar no longer fits beside the logo on laptop screens,
+   so between phone and wide desktop the links get their own row, as on phones. */
+@media (min-width: 721px) and (max-width: 1240px) {
+  .header-inner { grid-template-columns: 1fr auto; gap: 0 16px; padding-top: 10px; }
+  .main-nav { grid-row: 2; grid-column: 1 / -1; min-height: 46px; gap: 26px; }
+  .account-bar { grid-column: 2; grid-row: 1; }
+}
 .mode-pill { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
 .page-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .button.small { min-height: 34px; padding: 6px 11px; font-size: .85rem; }
