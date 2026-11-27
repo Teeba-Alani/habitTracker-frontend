@@ -1,0 +1,153 @@
+/* =====================================================================================
+   ritual. design system, part 2: the shared app (Adam).
+   Built ON TOP of css/base.css (Ahmed's styles): same colour variables (--green, --paper, --card, --ink,
+   --muted, --line, --title), same buttons (.button .primary .secondary), tiles (.tile .sage .gold
+   .lavender), stat cards, hero, headings, filters (.status-filters), empty states and pagination.
+   ===================================================================================== */
+
+/* ---------- page frame ---------- */
+.header-inner .main-nav { overflow-x: auto; scrollbar-width: none; }
+.header-inner .main-nav::-webkit-scrollbar { display: none; }
+.mode-pill { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.page-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.button.small { min-height: 34px; padding: 6px 11px; font-size: .85rem; }
+.button.block { width: 100%; }
+.section-heading { flex-wrap: wrap; margin-top: 33px; }
+.stats.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stat-copy small { color: var(--muted); font-size: .82rem; }
+.stat-card .stat-copy { flex: 1; min-width: 0; }
+.tile.rose { color: #8a4e65; background: #f5e8ed; }
+
+/* ---------- panels (the white cards that hold each section) ---------- */
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 18px 20px; box-shadow: 0 1px 2px #15241206; min-width: 0; }
+.panel-title { font-family: var(--title); font-weight: 400; font-size: 1.6rem; letter-spacing: -.055em; line-height: 1.15; margin-bottom: 14px; }
+.panel-footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e9eee7; }
+.panel-footer a { color: var(--green); font-weight: 700; font-size: .9rem; text-decoration: none; }
+.panel-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.stack { display: grid; gap: 16px; align-content: start; }
+
+/* ---------- messages ---------- */
+.form-error { display: grid; gap: 6px; margin-bottom: 14px; }
+.form-error ul { margin: 0; padding-left: 18px; }
+.error-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.notice { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-radius: 8px; padding: 8px 6px 8px 12px; margin-bottom: 14px; background: #edf5ec; color: var(--green); border: 1px solid #d9e8d6; }
+.notice.warn { background: #faf8f0; color: #65572b; border-color: #e9e5d8; }
+.notice.error { background: #f8eceb; color: #8c342e; border-color: #f0d6d3; }
+.empty-state .tile { margin-bottom: 2px; }
+.skeleton.short { min-height: 120px; }
+
+/* ---------- progress and charts ---------- */
+.progress { height: 8px; background: #eef2ec; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.progress-bar { height: 100%; border-radius: 99px; background: var(--green); transition: width .3s; }
+.progress-bar.good { background: #3d653e; }
+.progress-bar.warn { background: #b38a35; }
+.bars { display: grid; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: 44px 1fr 58px; gap: 12px; align-items: center; font-size: .9rem; }
+.bar-row.wide-label { grid-template-columns: 110px 1fr 48px; }
+.bar-label { color: var(--muted); font-weight: 650; }
+.bar-track { height: 12px; background: #eef2ec; border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 99px; background: #9bb08f; }
+.bar-row.best .bar-fill { background: var(--green); }
+.bar-row.best .bar-label, .bar-row.best .bar-value { color: var(--green); font-weight: 750; }
+.bar-value { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.columns { display: flex; align-items: flex-end; gap: 3px; height: 170px; border-bottom: 1px solid var(--line); }
+.column { flex: 1; min-width: 2px; border-radius: 3px 3px 0 0; background: #9bb08f; }
+.column:hover { background: var(--green); }
+.axis { display: flex; justify-content: space-between; color: var(--muted); font-size: .8rem; margin-top: 6px; }
+
+/* ---------- lists and milestones ---------- */
+.list { list-style: none; margin: 0; padding: 0; }
+.list-item { display: grid; grid-template-columns: 1fr minmax(110px, 34%); gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid #e9eee7; }
+.list-item:last-child { border-bottom: 0; }
+.list-main { display: grid; gap: 1px; min-width: 0; }
+.list-main strong { font-weight: 750; overflow-wrap: anywhere; }
+.list-main span { color: var(--muted); font-size: .87rem; }
+.list-side { display: grid; justify-items: end; gap: 2px; font-size: .85rem; color: var(--muted); }
+.list-side .progress { width: 100%; }
+.milestone-next { display: flex; align-items: center; gap: 16px; }
+.milestone-next > div:last-child { flex: 1; min-width: 0; }
+.milestone-next p { color: var(--muted); font-size: .9rem; margin: 2px 0 4px; }
+.milestone-badge { width: 58px; height: 58px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 1.6rem var(--title); color: #776029; background: #f3ecda; }
+.badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.badge { border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; justify-items: center; gap: 3px; text-align: center; }
+.badge .tile { margin-bottom: 4px; }
+.badge-days { font: 1.15rem var(--title); letter-spacing: -.03em; }
+.badge-habit { font-weight: 650; font-size: .9rem; overflow-wrap: anywhere; }
+.badge small { color: var(--muted); font-size: .8rem; }
+
+/* ---------- calendar ---------- */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 16px; }
+.toolbar select, .toolbar input { width: auto; min-width: 150px; font-size: .9rem; }
+.inline-field { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--muted); font-weight: 650; }
+.month-nav { display: inline-flex; align-items: center; gap: 8px; }
+.month-label { font: 1.55rem var(--title); letter-spacing: -.05em; min-width: 9.5ch; text-align: center; }
+.grid-calendar { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+.cal-head, .cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; }
+.cal-head { color: var(--muted); font-size: .82rem; font-weight: 700; text-align: center; margin-bottom: 7px; }
+.cal-body { display: grid; gap: 7px; }
+.cal-cell { position: relative; min-height: 78px; padding: 7px 8px; display: grid; grid-template-rows: auto 1fr auto; text-align: left;
+  border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+.cal-cell:hover { border-color: #c1cdbd; }
+.cal-empty { border: 0; background: transparent; pointer-events: none; }
+.cal-day { font-weight: 750; font-size: .92rem; }
+.cal-count { align-self: end; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cal-icons { position: absolute; top: 5px; right: 7px; font-size: .8rem; }
+.cal-cell.selected { outline: 2px solid var(--green); outline-offset: 1px; }
+.day-done { background: #e9f1e6; border-color: #d0e1cb; }
+.day-partial { background: #fbf0d9; border-color: #efdcae; }
+.day-missed { background: #f8eceb; border-color: #ecd0cc; }
+.day-none { background: #fff; }
+.day-today { background: #fff; border: 2px solid var(--green); }
+.day-future { background: #f4f6f1; color: #7b8679; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; color: var(--muted); font-size: .85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; border-radius: 4px; border: 1px solid var(--line); display: inline-block; }
+.swatch.day-done { background: #bcd6b4; border-color: #a9c9a0; }
+.swatch.day-partial { background: #ecd598; border-color: #dfc278; }
+.swatch.day-missed { background: #e9b9b1; border-color: #dc9f95; }
+.swatch.day-future { background: #e4e8df; }
+.day-details h3 { font: 1.45rem var(--title); letter-spacing: -.04em; margin-bottom: 8px; }
+.day-details p { margin: 5px 0; color: #384b38; }
+.day-details ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* ---------- settings, forms, admin tables ---------- */
+.settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.stack-form { display: grid; gap: 13px; }
+input:disabled, select:disabled { background: #f4f6f1; color: var(--muted); cursor: not-allowed; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0 0 16px; font-size: .92rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 700; }
+.button-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table th { text-align: left; color: var(--muted); font-weight: 650; padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table td { padding: 10px; border-bottom: 1px solid #e9eee7; vertical-align: middle; overflow-wrap: anywhere; }
+.table tbody tr:hover { background: #f7f9f5; }
+.cell-actions { text-align: right; white-space: nowrap; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size: .82rem; }
+.nowrap { white-space: nowrap; }
+.status-off { background: #f8eceb; color: #8c342e; }
+.pagination .count { margin-right: auto; }
+
+/* ---------- login ---------- */
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--paper); }
+.auth-card { width: min(430px, 100%); display: grid; gap: 14px; padding: 28px 26px; }
+.auth-card h1 { font-size: 2.4rem; letter-spacing: -.07em; line-height: 1.05; }
+.auth-switch { text-align: center; color: var(--muted); font-size: .9rem; }
+
+/* ---------- smaller screens (same breakpoints as base.css) ---------- */
+@media (max-width: 980px) {
+  .grid-calendar { grid-template-columns: 1fr; }
+  .stats.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .grid-2, .settings-grid { grid-template-columns: 1fr; }
+  .cal-cell { min-height: 54px; padding: 4px 5px; }
+  .cal-count { font-size: .7rem; }
+  .cal-head, .cal-week, .cal-body { gap: 4px; }
+  .list-item { grid-template-columns: 1fr; }
+  .list-side { justify-items: stretch; }
+  .toolbar select, .toolbar input { min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .progress-bar { transition: none; } }
