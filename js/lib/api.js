@@ -70,8 +70,21 @@ export const api = {
   googleSync: () => request('POST', '/integrations/google/sync'),
   googleDisconnect: () => request('DELETE', '/integrations/google'),
 
-  // ===== service-a: Habits (Ahmed). Used by service-c pages for habit names and filters; Ahmed adds the rest here =====
-  habits: (query = {}) => request('GET', '/habits', { query: { status: 'all', limit: 100, ...query } }),
+  // ===== service-a: Habits and templates (Ahmed, habits-service) =====
+  habits: (query = {}) => request('GET', '/habits', { query: { status: 'all', limit: 100, ...query } }), // names for service-c filters
+  habitList: (query) => request('GET', '/habits', { query }),
+  habitsDue: (date) => request('GET', '/habits/due', { query: { date } }),
+  habitTags: () => request('GET', '/habits/tags'),
+  habit: (id) => request('GET', `/habits/${encodeURIComponent(id)}`),
+  createHabit: (body) => request('POST', '/habits', { body }),
+  updateHabit: (id, changes) => request('PATCH', `/habits/${encodeURIComponent(id)}`, { body: changes }),
+  habitAction: (id, action, body) => request('POST', `/habits/${encodeURIComponent(id)}/${action}`, { body: body || {} }), // pause | resume | archive | unarchive
+  deleteHabit: (id) => request('DELETE', `/habits/${encodeURIComponent(id)}`),
+  categories: () => request('GET', '/categories'),
+  habitTemplates: (query) => request('GET', '/habit-templates', { query }),
+  adoptTemplate: (id, body) => request('POST', `/habit-templates/${encodeURIComponent(id)}/adopt`, { body }),
+  createTemplate: (body) => request('POST', '/admin/habit-templates', { body }),
+  deleteTemplate: (id) => request('DELETE', `/admin/habit-templates/${encodeURIComponent(id)}`),
 
   // ===== service-b: Streaks and Checklists (Teeba, streaks-service) =====
   checklist: (date) => request('GET', '/checklists', { query: { date } }),

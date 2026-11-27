@@ -1,0 +1,9 @@
+/* =====================================================================================
+   service-a (Ahmed): habit pages. Almost everything comes from css/base.css (his own styles.css);
+   this only adds the tabs between My habits, Due habits and Templates.
+   ===================================================================================== */
+.sub-nav { display: flex; gap: 26px; margin: 4px 0 22px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.sub-nav::-webkit-scrollbar { display: none; }
+.sub-nav a { padding: 10px 2px; margin-bottom: -1px; border-bottom: 2px solid transparent; color: var(--muted); font-size: .92rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.sub-nav a:hover, .sub-nav a[aria-current='page'] { color: var(--green); }
+.sub-nav a[aria-current='page'] { border-color: var(--green); font-weight: 700; }

@@ -9,7 +9,7 @@ The browser only ever talks to the gateway at `/api` on the same site (contract 
 
 | Page | Address | Who | Backend |
 |---|---|---|---|
-| Habit pages (for now Ahmed's standalone app) | `/js/pages/service-a/standalone/index.html` | user | service-a (Ahmed, `js/pages/service-a/`) |
+| My habits, due habits, templates (admins manage templates) | `/habits`, `/habits/due`, `/templates` | user / admin | service-a (Ahmed, `js/pages/service-a/`) |
 | Today (checklist), streaks, challenges, missed days | `/checklist`, `/streaks`, `/challenges`, `/missed-days` | user | service-b (Teeba, `js/pages/service-b/`) |
 | Dashboard, calendar, milestones | `/dashboard`, `/calendar`, `/milestones` | user | service-c (Adam, `js/pages/service-c/`) |
 | Platform statistics | `/admin/analytics` | admin | service-c (Adam, `js/pages/service-c/`) |
@@ -37,6 +37,7 @@ forwards `/api` to `API_UPSTREAM` (default `http://gateway:3000`); set it in the
 index.html               loads the styles, React (vendor/) and js/main.js
 css/base.css             the ritual. design by Ahmed (his styles.css, unchanged): colours, header, hero, cards
 css/app.css              app frame on top of base.css: panels, messages, progress, toolbar, loading
+css/service-a.css        service-a pages: the tabs between the habit pages
 css/service-b.css        service-b pages: checklist, streaks, challenges, missed-day notes
 css/service-c.css        service-c pages: dashboard charts, calendar, milestones
 css/shared.css           shared pages: sign-in, settings, admin tables
@@ -46,7 +47,7 @@ js/main.js               starts the app: sign-in, routing, roles
 js/routes.js             THE LIST OF PAGES: add yours here
 js/lib/                  api.js (ONE file for every API call), session.js, router.js, format.js, react.js
 js/components/           Layout (header), brand (logo, Hero, StatTile), ui (Panel, Empty, Progress...), Pager
-js/pages/service-a/      Ahmed (service-a, Habits): see the README there; standalone/ = his first app
+js/pages/service-a/      Ahmed (service-a, Habits): my habits, due habits, templates
 js/pages/service-b/      Teeba (service-b, Streaks): today checklist, streaks, challenges, missed days
 js/pages/service-c/      Adam (service-c, Time): dashboard, calendar, milestones, admin statistics
 js/pages/shared/         shared part (built by Adam): sign-in, settings + Google Calendar, admin users, audit log

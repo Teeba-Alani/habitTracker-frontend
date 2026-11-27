@@ -1,8 +1,15 @@
 // Every page of the app, in one list, grouped by part. Each member adds their own pages here, and keeps the
 // files in their own folder: js/pages/service-a (Ahmed), js/pages/service-b (Teeba), js/pages/service-c (Adam),
 // js/pages/shared (the shared part: accounts, settings, Google Calendar, admin).
-//   path: the address   title: shown in the top bar   roles: who may open it (contract 7)   nav: shown in the top bar
+//   path: the address   title: shown in the top bar   roles: who may open it (contract 7)
+//   nav: true = in the top bar for everyone in roles, or a list of roles, e.g. ['admin']
+//   parent: the top-bar link to highlight for a page that is not in the top bar itself
 // Admins never see personal habit pages (contract 7), so personal pages are roles: ['user'] only.
+
+// --- service-a: Habits (Ahmed) ---
+import { HabitsPage } from './pages/service-a/HabitsPage.js';
+import { DueHabitsPage } from './pages/service-a/DueHabitsPage.js';
+import { TemplatesPage } from './pages/service-a/TemplatesPage.js';
 
 // --- service-b: Streaks and Checklists (Teeba) ---
 import { ChecklistPage } from './pages/service-b/ChecklistPage.js';
@@ -22,8 +29,10 @@ import { AdminUsersPage } from './pages/shared/AdminUsersPage.js';
 import { AdminAuditPage } from './pages/shared/AdminAuditPage.js';
 
 export const routes = [
-  // --- service-a: Habits (Ahmed). Add e.g.
-  //     { path: '/habits', title: 'My habits', page: HabitsPage, roles: ['user'], nav: true },
+  // --- service-a: Habits (Ahmed). One "Habits" link in the top bar; Due habits and Templates are tabs on the page.
+  { path: '/habits', title: 'Habits', page: HabitsPage, roles: ['user'], nav: true },
+  { path: '/habits/due', title: 'Due habits', page: DueHabitsPage, roles: ['user'], parent: '/habits' },
+  { path: '/templates', title: 'Templates', page: TemplatesPage, roles: ['user', 'admin'], nav: ['admin'], parent: '/habits' },
 
   // --- service-b: Streaks and Checklists (Teeba) ---
   { path: '/checklist', title: 'Today', page: ChecklistPage, roles: ['user'], nav: true },
